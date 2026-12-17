@@ -1,0 +1,38 @@
+/* Opening card and gentle motion for this invitation. */
+.envelope-stage{position:relative;min-height:100svh;padding:32px 18px;background:radial-gradient(circle at 48% 43%,#631d26 0,#4d131b 53%,#3c0c13 100%);isolation:isolate}
+.opening-card{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(600px,100%);min-height:510px;padding:72px 30px 40px;overflow:hidden;border-radius:10px;background:#faf4ec;color:#4c151c;box-shadow:0 22px 55px #1c050a99;text-align:center;animation:card-arrive .8s both}
+.opening-flower{position:absolute;top:30px;width:190px;max-width:34%;height:265px;object-fit:contain;object-position:top;pointer-events:none;animation:flower-sway 8s ease-in-out infinite alternate}
+.opening-flower-left{left:-25px;transform-origin:bottom left}
+.opening-flower-right{right:-25px;transform:scaleX(-1);transform-origin:bottom right;animation-name:flower-sway-right}
+.opening-heart{position:absolute;top:22px;left:50%;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#4a0e17;color:#fff7ef;font-size:31px;line-height:1;transform:translateX(-50%);box-shadow:0 7px 19px #3e101255}
+.opening-card h1{position:relative;z-index:1;max-width:390px;margin:40px 0 13px;font:500 clamp(42px,5vw,51px)/.96 var(--serif);letter-spacing:-.035em}
+.opening-card h1 span{display:block;font-size:31px;line-height:1.1}
+.opening-divider{display:flex;align-items:center;gap:12px;color:#a66c6d;font:20px var(--serif)}
+.opening-divider span{display:block;width:48px;height:1px;background:linear-gradient(90deg,transparent,#85434a)}
+.opening-divider span:last-child{transform:rotate(180deg)}
+.opening-date,.opening-invite{font:21px var(--serif);color:#82575a;margin:8px 0 0}
+.opening-invite{margin-top:25px}
+.opening-button{position:relative;z-index:2;min-width:138px;margin-top:22px;padding:13px 35px;border:0;border-radius:100px;background:#4a0e17;color:#fff7ec;font:600 26px var(--serif);box-shadow:0 7px 17px #39101244;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.opening-button:hover{transform:translateY(-3px);background:#6a1d29;box-shadow:0 10px 21px #39101255}
+.opening-button:disabled{cursor:default}
+.floating-hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.floating-hearts span{position:absolute;color:#a8444d88;font-size:18px;animation:heart-float 8s ease-in-out infinite alternate}
+.floating-hearts span:nth-child(1){left:21%;top:12%;animation-delay:-1s}.floating-hearts span:nth-child(2){left:48%;top:10%;color:#b28a4e99;animation-delay:-5s}.floating-hearts span:nth-child(3){left:15%;top:45%;animation-delay:-3s}.floating-hearts span:nth-child(4){right:8%;top:44%;animation-delay:-6s}.floating-hearts span:nth-child(5){left:28%;bottom:12%;animation-delay:-2s}.floating-hearts span:nth-child(6){right:16%;bottom:22%;animation-delay:-4s}
+.envelope-stage.is-opening .opening-card{animation:card-exit .65s ease-in forwards}
+.envelope-stage.is-opening .floating-hearts{opacity:0;transition:opacity .6s}
+.music-toggle{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #cfab7d;border-radius:100px;background:#4b1320;color:#fff5e8;box-shadow:0 8px 25px #2d0d1555;font:600 12px var(--sans);cursor:pointer}
+.music-toggle[hidden]{display:none}.music-toggle:hover{background:#692535}.music-icon{font-size:18px;line-height:1}
+.hero-inner>.invocation{display:block}.hero:before{content:"";position:absolute;inset:25px;border:1px solid #c5a67677;border-radius:46% 46% 3px 3px / 13% 13% 3px 3px;pointer-events:none}.hero:after{content:"✦";position:absolute;top:46px;color:#ac8552;font-size:21px}
+.event-panel:before{content:"✦";display:block;color:#d5b77e;font-size:22px;margin-bottom:6px}
+.hero-flowers{animation:hero-flower 9s ease-in-out infinite alternate}
+.portrait{animation:portrait-float 7s ease-in-out infinite alternate}
+.reveal-on-scroll{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s ease}.reveal-on-scroll.is-visible{opacity:1;transform:none}
+@keyframes card-arrive{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes card-exit{to{opacity:0;transform:translateY(-35px) scale(1.06)}}
+@keyframes heart-float{from{transform:translateY(10px) rotate(-10deg);opacity:.4}to{transform:translateY(-18px) rotate(12deg);opacity:1}}
+@keyframes flower-sway{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@keyframes flower-sway-right{from{transform:scaleX(-1) rotate(-2deg)}to{transform:scaleX(-1) rotate(3deg)}}
+@keyframes hero-flower{from{translate:0 0}to{translate:0 -12px}}
+@keyframes portrait-float{from{translate:0 0}to{translate:0 -8px}}
+@media(max-width:620px){.opening-card{min-height:530px;padding:88px 19px 38px}.opening-card h1{font-size:clamp(39px,10vw,48px);max-width:310px}.opening-flower{top:45px;width:120px;height:220px}.opening-flower-left{left:-32px}.opening-flower-right{right:-32px}.opening-date,.opening-invite{font-size:19px}.hero:before{inset:16px;border-radius:46% 46% 3px 3px / 8% 8% 3px 3px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.opening-card,.opening-flower,.floating-hearts span,.hero-flowers,.portrait{animation:none!important}.opening-button,.envelope-stage.is-opening .floating-hearts{transition:none}.envelope-stage.is-opening .opening-card{animation:none!important}.reveal-on-scroll{opacity:1;transform:none;transition:none}}

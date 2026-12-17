@@ -1,26 +1,36 @@
-# David & Sukirtharani — Wedding Invitation
+# MSK Invites
 
-A mobile-friendly, buildless static wedding invitation with looping background music.
+A buildless static website for custom digital invitations. The home page is `index.html`; the David and Sukirtharani sample is at `suki/index.html` and loads at `/suki/`.
 
 ## Preview locally
 
-Open `index.html` directly in a browser, or serve this folder with any simple static server. For example:
+From the repository root, run:
 
 ```powershell
 python -m http.server 8080
 ```
 
-Then visit `http://localhost:8080`.
+Open `http://localhost:8080/` for the home page, `http://localhost:8080/suki/` for the wedding invitation, and `http://localhost:8080/wasmianaaz-abdulkalam-invitation/` for the engagement invitation.
+
+## Add another invitation
+
+1. Create a folder named for its URL, such as `arun-priya/` for `/arun-priya/`.
+2. Add an `index.html` in that folder. You can copy `suki/index.html` as a starting point, then replace names, dates, location, contact details, photos, and music.
+3. Give the new invite its own `assets/` folder for its styles, script, photos, and music. In its HTML, reference them as `assets/filename`.
+4. If copying the Suki invitation, update `WEDDING_TIME` in the new invite's `assets/script.js`. Its countdown will then be independent.
+5. Add a link to the new page in the home page's samples section.
+
+Each invite is a separate static page. No account, database, or build step is required.
 
 ## Deploy
 
-Upload this entire folder without changing its structure. The site requires no package installation, framework, database, or build command.
+Publish the whole repository as the root of `MSKINVITES.com` on a static host. Keep `index.html`, the home page `assets/`, and invitation folders together. The site requires no package installation or build command.
 
 - **Netlify:** drag the folder into Netlify Drop, or use it as the publish directory.
-- **GitHub Pages:** commit the files to the publishing branch and serve from the repository root.
-- **cPanel / shared hosting:** upload `index.html`, `assets/`, and their contents to `public_html`.
+- **GitHub Pages:** use a custom domain and publish from the repository root.
+- **cPanel / shared hosting:** upload the whole repository to `public_html`.
 
-`index.html` is the entry page. The Google Fonts request is optional; system fallbacks keep the invitation readable if it is blocked or unavailable.
+Google Fonts requests are optional; system fonts keep the site readable if they cannot load.
 
 ## Music behavior
 
@@ -28,8 +38,8 @@ The supplied track starts after the guest selects the seal or **Open Invitation*
 
 ## Files
 
-- `index.html` — accessible invitation markup
-- `assets/styles.css` — responsive presentation and envelope animation
-- `assets/script.js` — interaction, music controls, and India-time countdown
-- `assets/david-sukirtharani.jpg` — optimized portrait asset
-- `assets/anbil-avan-bgm.mp3` — looping invitation background music
+- `index.html` and `assets/home.css` — MSK Invites home page
+- `suki/index.html` — David and Sukirtharani invitation
+- `suki/assets/styles.css` and `suki/assets/script.js` — invitation styles and interactions
+- `suki/assets/david-sukirtharani.jpg` and `suki/assets/anbil-avan-bgm.mp3` — invitation media
+- `wasmianaaz-abdulkalam-invitation/` — engagement invitation with its own assets
