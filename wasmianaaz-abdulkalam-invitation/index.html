@@ -9,9 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/motion.css">
   <link rel="stylesheet" href="assets/video-layout.css">
+  <link rel="stylesheet" href="assets/polish.css">
+  <link rel="stylesheet" href="assets/royal-scroll.css">
+  <link rel="stylesheet" href="assets/curtain.css">
   <script src="assets/script.js" defer></script>
 </head>
 <body>
@@ -34,16 +38,25 @@
       <p class="invocation" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
       <p class="video-kicker">Save the date</p>
       <p class="video-kicker">Baat Pakki</p>
-      <div class="envelope-art" aria-hidden="true">
-        <img class="art-back" src="assets/envelope-background.webp" alt="">
-        <img class="art-photo" src="assets/couple%20photo.webp" alt="">
-        <img class="art-front" src="assets/envelope-cover.webp" alt="">
-        <img class="art-flowers" src="assets/flower-decoration.webp" alt="">
+      <div class="curtain-stage" id="envelope-art">
+        <div class="curtain-arch">
+          <img class="curtain-photo" src="assets/Gemini_Generated_Image_074f59e2b8493c8d.png" alt="Illustration of Wasifa Naaz and Abdul Kalam in front of the Taj Mahal">
+          <span class="curtain-panel curtain-left" aria-hidden="true"></span>
+          <span class="curtain-panel curtain-right" aria-hidden="true"></span>
+          <span class="curtain-valance" aria-hidden="true">✦</span>
+          <button class="curtain-trigger" id="wax-seal" type="button" aria-label="Tap to reveal the couple photo and play music" aria-controls="envelope-art"><span class="curtain-medallion" aria-hidden="true">✦</span><span>Tap to reveal</span></button>
+        </div>
       </div>
       <h1 id="couple-heading">A. Wasifa Naaz <span>&amp;</span> A. Abdul Kalam</h1>
     </section>
 
-    <section class="video-family video-panel" aria-labelledby="family-heading">
+    <section class="royal-scroll royal-scroll-red" aria-label="Engagement ceremony scroll">
+      <button class="scroll-trigger" type="button" aria-expanded="false" aria-controls="ceremony-scroll" aria-label="Open engagement ceremony scroll">
+        <span class="scroll-rod" aria-hidden="true"></span><span class="scroll-tassel tassel-left" aria-hidden="true"></span><span class="scroll-tassel tassel-right" aria-hidden="true"></span>
+        <span class="scroll-title">Engagement Ceremony</span><span class="scroll-seal" aria-hidden="true">✦</span><span class="scroll-prompt">Tap the seal to unroll</span>
+      </button>
+      <div class="scroll-body" id="ceremony-scroll" aria-hidden="true" inert><div class="scroll-body-inner">
+    <div class="video-family video-panel" aria-labelledby="family-heading">
       <img class="panel-flowers" src="assets/flower-decoration.webp" alt="">
       <h2 id="family-heading">Engagement Ceremony Info</h2>
       <div class="video-parents">
@@ -51,32 +64,42 @@
         <p>Mr. &amp; Mrs.<strong>F. Abdul Hussain<br>A. Reehana Parveen</strong><span>Mel Bhuvanagiri, Chidambaram</span></p>
       </div>
       <p class="family-announcement">We joyfully announce<br>the engagement of our children</p>
-      <div class="family-couple"><p>Dr. A. Wasifa Naaz <small>(Bpt, Physio)</small><span>Bride</span></p><em>&amp;</em><p>A. Abdul Kalam <small>(B.tech, Business)</small><span>Groom</span></p></div>
+      <div class="family-couple"><p>Dr. A. Wasifa Naaz <small>(DPT, Physiotherapy)</small><span>Bride</span></p><em>&amp;</em><p>A. Abdul Kalam <small>(B.Tech, Business)</small><span>Groom</span></p></div>
+    </div>
+      </div></div>
     </section>
 
-    <section class="video-event video-panel" aria-labelledby="event-title">
+    <section class="royal-scroll royal-scroll-ivory" aria-label="Engagement party scroll">
+      <button class="scroll-trigger" type="button" aria-expanded="false" aria-controls="party-scroll" aria-label="Open engagement party scroll">
+        <span class="scroll-rod" aria-hidden="true"></span><span class="scroll-tassel tassel-left" aria-hidden="true"></span><span class="scroll-tassel tassel-right" aria-hidden="true"></span>
+        <span class="scroll-title">Engagement Party</span><span class="scroll-seal" aria-hidden="true">✦</span><span class="scroll-prompt">Tap the seal to unroll</span>
+      </button>
+      <div class="scroll-body" id="party-scroll" aria-hidden="true" inert><div class="scroll-body-inner">
+    <div class="video-event video-panel" aria-labelledby="event-title">
       <img class="event-flowers" src="assets/flower-decoration.webp" alt="">
       <h2 id="event-title">Engagement Party Info</h2>
       <p class="event-lead">The engagement party will take place at:</p>
-      <p class="event-time">16:00 <span>Wednesday</span></p>
+      <p class="event-time"><span>Wednesday</span><strong>4:00 PM</strong></p>
       <p class="event-date"><strong>06</strong><span>January<br>2027</span></p>
       <p class="countdown-title">Countdown</p>
-      <p class="video-countdown" id="countdown" role="timer" aria-label="Time until the engagement"><strong id="days">00</strong> days <strong id="hours">00</strong> hours <strong id="minutes">00</strong> min <strong id="seconds">00</strong> sec</p>
+      <div class="video-countdown" id="countdown" role="timer" aria-label="Time until the engagement"><div><strong id="days">00</strong><span>Days</span></div><div><strong id="hours">00</strong><span>Hrs</span></div><div><strong id="minutes">00</strong><span>Min</span></div><div><strong id="seconds">00</strong><span>Sec</span></div></div>
       <p id="countdown-status" class="countdown-status" aria-live="polite"></p>
       <div class="calendar" aria-label="January 2027 calendar"><p>January 2027</p><div class="calendar-grid calendar-days"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="calendar-grid" id="calendar-dates"></div></div>
-      <a class="video-calendar-link" href="https://www.google.com/calendar/render?action=TEMPLATE&amp;text=Wasifa%20Naaz%20and%20Abdul%20Kalam%20Engagement&amp;dates=20270106T103000Z%2F20270106T123000Z&amp;ctz=Asia%2FKolkata&amp;location=Gajalakshmi%20Mahal%2C%20Avadi%2C%20Chennai" target="_blank" rel="noopener noreferrer">Add to Calendar</a>
+      <a class="video-calendar-link action-pill" href="https://www.google.com/calendar/render?action=TEMPLATE&amp;text=Wasifa%20Naaz%20and%20Abdul%20Kalam%20Engagement&amp;dates=20270106T103000Z%2F20270106T123000Z&amp;ctz=Asia%2FKolkata&amp;location=Gajalakshmi%20Mahal%2C%20Avadi%2C%20Chennai" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▦</span> Add to Calendar</a>
+    </div>
+      </div></div>
     </section>
 
     <section class="video-venue" aria-labelledby="venue-title">
       <h2 id="venue-title">Engagement Party Venue</h2>
       <address>No. 143, Outer Ring Road Nemilicheri, Near Sri Hari Yoga Nilaiyam<br>Palavedu, Avadi, IAF, Chennai, Tamil Nadu 600055</address>
       <a class="map-preview" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gajalakshmi%20Mahal%2C%20No%3A%20143%2C%20Outer%20Ring%20Road%20Nemilicheri%2C%20Near%20Sri%20Hari%20Yoga%20Nilaiyam%20Palavedu%2C%20Avadi%2C%20IAF%2C%20Chennai%2C%20Tamil%20Nadu%20600055&amp;destination_place_id=ChIJnTU1Y1uJUjoRxlCs_Pm02uU" target="_blank" rel="noopener noreferrer" aria-label="Open directions to Gajalakshmi Mahal in Google Maps"><img src="assets/venue-map.png" alt="Map showing Gajalakshmi Mahal on Chennai Outer Ring Road" loading="lazy" width="560" height="380"></a>
-      <a class="directions-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gajalakshmi%20Mahal%2C%20No%3A%20143%2C%20Outer%20Ring%20Road%20Nemilicheri%2C%20Near%20Sri%20Hari%20Yoga%20Nilaiyam%20Palavedu%2C%20Avadi%2C%20IAF%2C%20Chennai%2C%20Tamil%20Nadu%20600055&amp;destination_place_id=ChIJnTU1Y1uJUjoRxlCs_Pm02uU" target="_blank" rel="noopener noreferrer">↗ &nbsp; Get directions</a>
+      <a class="directions-link action-pill" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gajalakshmi%20Mahal%2C%20No%3A%20143%2C%20Outer%20Ring%20Road%20Nemilicheri%2C%20Near%20Sri%20Hari%20Yoga%20Nilaiyam%20Palavedu%2C%20Avadi%2C%20IAF%2C%20Chennai%2C%20Tamil%20Nadu%20600055&amp;destination_place_id=ChIJnTU1Y1uJUjoRxlCs_Pm02uU" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌖</span> Get directions</a>
     </section>
 
-    <footer class="video-footer">Your presence would mean a lot to us! <span>♡</span></footer>
+    <footer class="video-footer"><div class="footer-monogram">W <span>&amp;</span> A</div><p>May Allah bless this union with love, mercy, and barakah.</p><small>Your presence would mean a lot to us!</small><button class="share-button action-pill" id="share-invite" type="button"><span aria-hidden="true">↗</span> Share Invite</button><p class="share-status" id="share-status" role="status" aria-live="polite"></p></footer>
   </main>
   <audio id="background-music" loop preload="none"><source src="assets/Meherezylaa-MassTamilan.fm.mp3" type="audio/mpeg"></audio>
-  <button class="music-toggle" id="music-toggle" type="button" aria-label="Pause background music" aria-pressed="true" hidden><span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Music on</span></button>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Pause background music" aria-pressed="true" hidden><span class="music-wave" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-label">Music on</span></button>
 </body>
 </html>

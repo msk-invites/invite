@@ -3,6 +3,8 @@
 
   const openButton = document.getElementById('open-invite');
   const stage = document.getElementById('envelope-stage');
+  const sealButton = document.getElementById('wax-seal');
+  const envelopeArt = document.getElementById('envelope-art');
   const invitation = document.getElementById('invitation');
   const music = document.getElementById('background-music');
   const musicToggle = document.getElementById('music-toggle');
@@ -10,6 +12,19 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const eventTime = new Date('2027-01-06T16:00:00+05:30').getTime();
   let opened = false;
+
+  openButton.addEventListener('click', () => {
+    if (opened) return;
+    opened = true;
+    openButton.disabled = true;
+    stage.classList.add('is-opening');
+    window.setTimeout(() => {
+      stage.hidden = true;
+      invitation.hidden = false;
+      invitation.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }, reducedMotion.matches ? 0 : 650);
+  });
 
   function updateMusicControl() {
     const playing = !music.paused;
@@ -25,21 +40,13 @@
     }
   }
 
-  openButton.addEventListener('click', () => {
-    if (opened) return;
-    opened = true;
-    openButton.disabled = true;
-    stage.classList.add('is-opening');
+  sealButton.addEventListener('click', () => {
+    if (sealButton.disabled) return;
+    sealButton.disabled = true;
+    envelopeArt.classList.add('is-unsealed');
     musicToggle.hidden = false;
     music.volume = 0.5;
     playMusic();
-
-    window.setTimeout(() => {
-      stage.hidden = true;
-      invitation.hidden = false;
-      invitation.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
-    }, reducedMotion.matches ? 0 : 650);
   });
 
   musicToggle.addEventListener('click', () => {
@@ -50,6 +57,41 @@
   music.addEventListener('pause', updateMusicControl);
   music.addEventListener('error', updateMusicControl);
   updateMusicControl();
+
+  document.querySelectorAll('.scroll-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (trigger.getAttribute('aria-expanded') === 'true') return;
+      const body = document.getElementById(trigger.getAttribute('aria-controls'));
+      body.inert = false;
+      body.setAttribute('aria-hidden', 'false');
+      trigger.setAttribute('aria-expanded', 'true');
+      trigger.setAttribute('aria-label', trigger.getAttribute('aria-label').replace('Open ', '') + ', opened');
+      trigger.closest('.royal-scroll').classList.add('is-open');
+    });
+  });
+
+  const shareButton = document.getElementById('share-invite');
+  const shareStatus = document.getElementById('share-status');
+  shareButton.addEventListener('click', async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url });
+        shareStatus.textContent = '';
+      } catch (error) {
+        if (error.name !== 'AbortError') shareStatus.textContent = 'Could not open sharing. Please copy the page link.';
+      }
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(url);
+        shareStatus.textContent = 'Invitation link copied.';
+      } catch {
+        shareStatus.textContent = 'Please copy the page link from your browser.';
+      }
+    } else {
+      shareStatus.textContent = 'Please copy the page link from your browser.';
+    }
+  });
 
   const revealTargets = invitation.querySelectorAll('.video-family, .video-event, .video-venue, .video-footer');
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
